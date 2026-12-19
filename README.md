@@ -32,7 +32,7 @@ Students repeat questions they get wrong without knowing the root cause. A faile
 
 | Layer | Tools |
 |-------|-------|
-| LLM | Claude API (tool use + structured JSON) |
+| LLM | Any LLM provider (OpenAI, Claude, Gemini, etc.) via LiteLLM, with tool calling + structured JSON |
 | Backend | Python, FastAPI |
 | Frontend | Next.js, Tailwind CSS, react-flow |
 | Database | Supabase (Postgres + pgvector) |
@@ -50,7 +50,7 @@ Students repeat questions they get wrong without knowing the root cause. A faile
 - Python 3.10+
 - Node.js 18+
 - A [Supabase](https://supabase.com) project
-- An [Anthropic API key](https://console.anthropic.com)
+- An API key from any supported LLM provider (OpenAI, Anthropic, Google Gemini, etc.)
 
 ### 1. Clone the repo
 
@@ -68,10 +68,19 @@ cp .env.example .env
 ```
 
 ```
-ANTHROPIC_API_KEY=your_key_here
+# Pick your provider and model (LiteLLM format)
+LLM_MODEL=gpt-4o-mini
+
+# Add the key for the provider you chose
+OPENAI_API_KEY=your_key_here
+# ANTHROPIC_API_KEY=your_key_here
+# GEMINI_API_KEY=your_key_here
+
 SUPABASE_URL=your_supabase_url
 SUPABASE_KEY=your_supabase_key
 ```
+
+> Choose a model that supports tool calling and JSON output, since the agent loop depends on both.
 
 ### 3. Start the backend
 
