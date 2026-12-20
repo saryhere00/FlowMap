@@ -217,6 +217,16 @@ tempCodeRunnerFile.py
 # Marimo
 marimo/_static/
 marimo/_lsp/
+
+# Frontend
+node_modules/
+.next/
+out/
+.DS_Store
+
+# Extra safety
+.env.local
+uploads/
 __marimo__/
 
 # Streamlit
